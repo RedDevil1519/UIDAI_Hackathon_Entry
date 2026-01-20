@@ -6,12 +6,12 @@
     <title>Aadhaar Easy-Peasy Dashboard</title>
     <style>
         /* CSS: Making it look Professional & Simple */
-        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        body { font-family: 'Segoe UI', 'Arial', sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
         .container { max-width: 1000px; margin: 0 auto; }
         
         .header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 20px; border-radius: 10px; text-align: center; }
         .lang-selector { margin-top: 15px; }
-        select { padding: 8px; border-radius: 5px; font-size: 16px; }
+        select { padding: 8px; border-radius: 5px; font-size: 16px; min-width: 200px; }
 
         .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
         
@@ -20,7 +20,7 @@
         
         .icon { font-size: 50px; margin-bottom: 10px; display: block; }
         .number { font-size: 28px; font-weight: bold; color: #2a5298; }
-        .label { color: #666; font-size: 18px; }
+        .label { color: #666; font-size: 18px; margin-top: 5px; }
 
         /* Icon Colors */
         .green { color: #27ae60; }
@@ -39,6 +39,14 @@
             <select id="language" onchange="changeLanguage()">
                 <option value="en">English</option>
                 <option value="hi">Hindi (हिंदी)</option>
+                <option value="bn">Bengali (বাংলা)</option>
+                <option value="mr">Marathi (मराठी)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                <option value="gu">Gujarati (ગુજરાતી)</option>
+                <option value="ml">Malayalam (മലയാളം)</option>
+                <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
                 <option value="od">Odia (ଓଡିଆ)</option>
             </select>
         </div>
@@ -66,11 +74,19 @@
 </div>
 
 <script>
-    // JS: The "Language Helper" Engine
+    // JS: The "Language Helper" Engine - Expanded for 11 Languages!
     
     const translations = {
         en: { title: "Aadhaar Community Insights", subtitle: "Simplifying Data for Everyone", new: "New Enrolments", update: "Updates Requested", region: "Most Active State" },
-        hi: { title: "आधार सामुदायिक अंतर्दृष्टि", subtitle: "सभी के लिए डेटा सरलीकरण", new: "नई नामांकन", update: "सुधार अनुरोध", region: "सबसे सक्रिय राज्य" },
+        hi: { title: "आधार सामुदायिक अंतर्दृष्टि", subtitle: "सभी के लिए डेटा सरलीकरण", new: "नए नामांकन", update: "सुधार अनुरोध", region: "सबसे सक्रिय राज्य" },
+        bn: { title: "আধার সম্প্রদায়ের অন্তর্দৃষ্টি", subtitle: "সবার জন্য সহজ তথ্য", new: "নতুন নামভর্তি", update: "সংশোধন অনুরোধ", region: "সর্বাধিক সক্রিয় রাজ্য" },
+        mr: { title: "आधार समुदाय माहिती", subtitle: "सर्वांसाठी सोपा डेटा", new: "नवीन नोंदणी", update: "दुरुस्ती विनंती", region: "सर्वात सक्रिय राज्य" },
+        ta: { title: "ஆதார் சமூக நுண்ணறிவு", subtitle: "அனைவருக்கும் எளிய தரவு", new: "புதிய சேர்க்கைகள்", update: "புதுப்பிப்பு கோரிக்கைகள்", region: "மிகவும் சுறுசுறுப்பான மாநிலம்" },
+        te: { title: "ఆధార్ కమ్యూనిటీ అంతర్దృష్టులు", subtitle: "అందరికీ సులభమైన డేటా", new: "కొత్త నమోదులు", update: "నవీకరణ అభ్యర్థనలు", region: "అత్యంత క్రియాశీల రాష్ట్రం" },
+        kn: { title: "ಆಧಾರ್ ಸಮುದಾಯದ ಒಳನೋಟಗಳು", subtitle: "ಎಲ್ಲರಿಗೂ ಸರಳ ಡೇಟಾ", new: "ಹೊಸ ದಾಖಲಾತಿಗಳು", update: "ನವೀಕರಣ ವಿನಂತಿಗಳು", region: "ಅತ್ಯಂತ ಸಕ್ರಿಯ ರಾಜ್ಯ" },
+        gu: { title: "આધાર સમુદાય આંતરદૃષ્ટિ", subtitle: "દરેક માટે સરળ ડેટા", new: "નવી નોંધણી", update: "સુધારણા વિનંતીઓ", region: "સૌથી સક્રિય રાજ્ય" },
+        ml: { title: "ആധാർ കമ്മ്യൂണിറ്റി സ്ഥിതിവിവരക്കണക്കുകൾ", subtitle: "എല്ലാവർക്കും ലളിതമായ വിവരങ്ങൾ", new: "പുതിയ എൻറോൾമെന്റുകൾ", update: "അപ്‌ഡേറ്റ് അഭ്യർത്ഥനകൾ", region: "ഏറ്റവും സജീവമായ സംസ്ഥാനം" },
+        pa: { title: "ਆਧਾਰ ਭਾਈਚਾਰਕ ਝਲਕ", subtitle: "ਸਭ ਲਈ ਸਰਲ ਡੇਟਾ", new: "ਨਵੀਂ ਭਰਤੀ", update: "ਅਪਡੇਟ ਬੇਨਤੀਆਂ", region: "ਸਭ ਤੋਂ ਸਰਗਰਮ ਰਾਜ" },
         od: { title: "ଆଧାର ସମ୍ପ୍ରଦାୟର ତଥ୍ୟ", subtitle: "ସମସ୍ତଙ୍କ ପାଇଁ ସରଳ ତଥ୍ୟ", new: "ନୂତନ ପଞ୍ଜିକରଣ", update: "ସଂଶୋଧନ ଅନୁରୋଧ", region: "ସର୍ବାଧିକ ସକ୍ରିୟ ରାଜ୍ୟ" }
     };
 
@@ -78,12 +94,14 @@
         const lang = document.getElementById('language').value;
         const t = translations[lang];
 
-        // Update Text
-        document.getElementById('title').innerText = t.title;
-        document.getElementById('subtitle').innerText = t.subtitle;
-        document.getElementById('label-new').innerText = t.new;
-        document.getElementById('label-update').innerText = t.update;
-        document.getElementById('label-region').innerText = t.region;
+        if (t) {
+            // Update Text
+            document.getElementById('title').innerText = t.title;
+            document.getElementById('subtitle').innerText = t.subtitle;
+            document.getElementById('label-new').innerText = t.new;
+            document.getElementById('label-update').innerText = t.update;
+            document.getElementById('label-region').innerText = t.region;
+        }
     }
 </script>
 
